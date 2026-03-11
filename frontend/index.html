@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NewsSphere Pro</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+
+<header class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap gap-4 items-center justify-between">
+    <div class="text-3xl font-bold text-blue-700">🗞 NewsSphere</div>
+
+    <div class="flex gap-3 flex-wrap">
+      <select id="language" class="p-2 border rounded">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="te">Telugu</option>
+      </select>
+
+      <input id="keyword" type="text" placeholder="Search topic..."
+             class="p-2 border rounded">
+
+      <input id="limit" type="number" value="20" min="5" max="100"
+             class="p-2 border rounded w-24">
+
+      <button id="fetchBtn"
+              class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+        Fetch
+      </button>
+    </div>
+  </div>
+
+  <!-- MULTI CATEGORY -->
+  <div class="max-w-7xl mx-auto px-6 pb-4 flex flex-wrap gap-2">
+    <label><input type="checkbox" name="category" value="general" checked> General</label>
+    <label><input type="checkbox" name="category" value="business"> Business</label>
+    <label><input type="checkbox" name="category" value="technology"> Technology</label>
+    <label><input type="checkbox" name="category" value="sports"> Sports</label>
+    <label><input type="checkbox" name="category" value="health"> Health</label>
+    <label><input type="checkbox" name="category" value="science"> Science</label>
+    <label><input type="checkbox" name="category" value="entertainment"> Entertainment</label>
+    <label><input type="checkbox" name="category" value="world"> World</label>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 pt-10">
+
+  <div id="loader" class="hidden text-center text-blue-600 font-semibold mb-6">
+    Loading...
+  </div>
+
+  <div id="newsContainer"
+       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+  </div>
+
+  <div class="mt-20">
+    <div id="savedContainer"
+         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    </div>
+  </div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
